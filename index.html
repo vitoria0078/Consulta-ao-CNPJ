@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta CNPJ Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Consulta de CNPJ</h1>
+            <p>Busque informações detalhadas de empresas brasileiras</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="cnpjInput" placeholder="Digite apenas números" maxlength="14">
+            <button onclick="buscarCNPJ()">Consultar</button>
+        </div>
+
+        <div id="loader" class="loader hidden"></div>
+
+        <div id="resultCard" class="card hidden">
+            <div id="printArea">
+                <div class="card-header">
+                    <h2 id="razao_social">Razão Social</h2>
+                    <span id="status" class="badge">Ativa</span>
+                </div>
+                
+                <div class="grid-info">
+                    <div class="info-group"><strong>Nome Fantasia:</strong> <span id="nome_fantasia"></span></div>
+                    <div class="info-group"><strong>CNPJ:</strong> <span id="cnpj_display"></span></div>
+                    <div class="info-group"><strong>Início de Atividade:</strong> <span id="data_inicio"></span></div>
+                    <div class="info-group"><strong>Capital Social:</strong> <span id="capital_social"></span></div>
+                    <div class="info-group"><strong>Telefone:</strong> <span id="ddd_telefone"></span></div>
+                    <div class="info-group"><strong>E-mail:</strong> <span id="email"></span></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="full-info">
+                    <strong>Atividade Principal:</strong>
+                    <p id="atividade_principal"></p>
+                </div>
+
+                <div class="full-info">
+                    <strong>Endereço:</strong>
+                    <p id="endereco_completo"></p>
+                </div>
+
+                <div class="full-info">
+                    <strong>Quadro Societário (QSA):</strong>
+                    <ul id="qsa_lista"></ul>
+                </div>
+            </div>
+
+            <button class="btn-pdf" onclick="gerarPDF()">Baixar Relatório PDF</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
